@@ -1,0 +1,10 @@
+{
+  "info": { "name": "Servicio de autenticación", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name": "Registro correcto (201)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"usuario\":\"brandon\",\"contrasena\":\"Clave123\"}" }, "url": "http://localhost:8082/api/auth/registro" } },
+    { "name": "Registro repetido (409)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"usuario\":\"brandon\",\"contrasena\":\"Clave123\"}" }, "url": "http://localhost:8082/api/auth/registro" } },
+    { "name": "Registro con datos inválidos (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"usuario\":\"ab\",\"contrasena\":\"123\"}" }, "url": "http://localhost:8082/api/auth/registro" } },
+    { "name": "Login correcto (200)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"usuario\":\"brandon\",\"contrasena\":\"Clave123\"}" }, "url": "http://localhost:8082/api/auth/login" } },
+    { "name": "Login con contraseña incorrecta (401)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"usuario\":\"brandon\",\"contrasena\":\"incorrecta\"}" }, "url": "http://localhost:8082/api/auth/login" } }
+  ]
+}
